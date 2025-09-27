@@ -1,29 +1,81 @@
 document.addEventListener('DOMContentLoaded', function() {
     const menuToggle = document.querySelector('.menu-toggle');
     const links = document.querySelector('.links');
+    const navLinks = document.querySelectorAll('.links a');
     
+    // Mobile menu functionality
     if (menuToggle && links) {
         menuToggle.addEventListener('click', function() {
             this.classList.toggle('active');
             links.classList.toggle('active');
-        });
-        
-        document.addEventListener('click', function(e) {
-            if (!menuToggle.contains(e.target) && !links.contains(e.target)) {
-                menuToggle.classList.remove('active');
-                links.classList.remove('active');
+            
+            // Prevent body scroll when menu is open
+            if (this.classList.contains('active')) {
+                document.body.style.overflow = 'hidden';
+            } else {
+                document.body.style.overflow = '';
             }
         });
         
+        // Close mobile menu when a link is clicked
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menuToggle.classList.remove('active');
+                links.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        });
+        
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(e) {
+            // Check if click is outside the menu and toggle button
+            if (menuToggle.classList.contains('active') && 
+                !menuToggle.contains(e.target) && 
+                !links.contains(e.target)) {
+                menuToggle.classList.remove('active');
+                links.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        });
+        
+        // Close mobile menu on window resize
         window.addEventListener('resize', function() {
             if (window.innerWidth > 768) {
                 menuToggle.classList.remove('active');
                 links.classList.remove('active');
+                document.body.style.overflow = '';
             }
         });
     }
+    
+    // Improved scroll behavior for mobile
+    const linksWithHash = document.querySelectorAll('a[href^="#"]');
+    linksWithHash.forEach(link => {
+        link.addEventListener('click', function(e) {
+            const targetId = this.getAttribute('href');
+            if (targetId !== '#') {
+                e.preventDefault();
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    // Smooth scroll with offset for fixed navbar
+                    const offsetTop = targetElement.offsetTop - 80;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            }
+            
+            // Close mobile menu after clicking a link
+            if (window.innerWidth <= 768 && menuToggle && links) {
+                menuToggle.classList.remove('active');
+                links.classList.remove('active');
+            }
+        });
+    });
 });
 
+// Form submission handling
 document.getElementById('contactForm').addEventListener('submit', function(e) {
     e.preventDefault();
     
@@ -64,6 +116,7 @@ document.getElementById('contactForm').addEventListener('submit', function(e) {
     }
 });
 
+// Navbar scroll effect
 window.addEventListener('scroll', function() {
     const nav = document.querySelector('.nav');
     if (window.scrollY > 50) {
@@ -73,6 +126,70 @@ window.addEventListener('scroll', function() {
     }
 });
 
+// Close mobile menu on window resize - enhanced version
+let previousWidth = window.innerWidth;
+window.addEventListener('resize', function() {
+    const currentWidth = window.innerWidth;
+    
+    // Check if we've crossed the mobile/desktop boundary
+    if (previousWidth <= 768 && currentWidth > 768) {
+        // We've resized from mobile to desktop - close mobile menu
+        const menuToggle = document.querySelector('.menu-toggle');
+        const links = document.querySelector('.links');
+        
+        if (menuToggle && links) {
+            menuToggle.classList.remove('active');
+            links.classList.remove('active');
+        }
+    } else if (previousWidth > 768 && currentWidth <= 768) {
+        // We've resized from desktop to mobile - ensure menu is hidden
+        const menuToggle = document.querySelector('.menu-toggle');
+        const links = document.querySelector('.links');
+        
+        if (menuToggle && links) {
+            // Menu will be hidden by default due to CSS, but we ensure classes are clean
+            menuToggle.classList.remove('active');
+            links.classList.remove('active');
+        }
+    }
+    
+    previousWidth = currentWidth;
+});
+
+// Function to manually toggle the mobile menu
+function toggleMobileMenu() {
+    const menuToggle = document.querySelector('.menu-toggle');
+    const links = document.querySelector('.links');
+    
+    if (menuToggle && links) {
+        menuToggle.classList.toggle('active');
+        links.classList.toggle('active');
+    }
+}
+
+// Function to close the mobile menu
+function closeMobileMenu() {
+    const menuToggle = document.querySelector('.menu-toggle');
+    const links = document.querySelector('.links');
+    
+    if (menuToggle && links) {
+        menuToggle.classList.remove('active');
+        links.classList.remove('active');
+    }
+}
+
+// Function to open the mobile menu
+function openMobileMenu() {
+    const menuToggle = document.querySelector('.menu-toggle');
+    const links = document.querySelector('.links');
+    
+    if (menuToggle && links) {
+        menuToggle.classList.add('active');
+        links.classList.add('active');
+    }
+}
+
+// Location opening function
 function openLocation() {
     const location = "Toshkent, O'zbekiston";
     
@@ -101,6 +218,7 @@ function openLocation() {
     }
 }
 
+// Modal functionality
 function showModal(title, message, onConfirm, showCancel = true) {
     let modal = document.getElementById('customModal');
     if (!modal) {
@@ -155,6 +273,7 @@ function closeModal() {
     }
 }
 
+// Custom alert function
 window.alert = function(message) {
     let title = "Xabar";
     let msg = message;
@@ -174,8 +293,9 @@ window.alert = function(message) {
     showModal(title, msg, null, false);
 };
 
+// Telegram opening function
 function openTelegram() {
-    const telegramUsername = 'xusan_dev';
+    const telegramUsername = 'Pro_hacker_ooo5';
     const welcomeMessage = 'Salom! Men sizning portfolio saytingizni ko\'rdim.';
     
     try {
@@ -217,8 +337,9 @@ function openTelegram() {
     }
 }
 
+// Telegram channel opening function
 function openTelegramChannel() {
-    const telegramChannel = 'dev_channel';
+    const telegramChannel = 'uzbndev';
     
     try {
         const telegramUrls = [
@@ -259,8 +380,9 @@ function openTelegramChannel() {
     }
 }
 
+// Phone opening function
 function openPhone() {
-    const phoneNumber = '+998 90 123 45 67';
+    const phoneNumber = '+998933331590';
     
     try {
         const phoneUrls = [
@@ -291,6 +413,57 @@ function openPhone() {
     }
 }
 
+// Email opening function
 function openEmail() {
-    alert("Email ma'lumotlari maxfiylik uchun o'chirildi.");
+    const emailAddress = 'pardaboyevxusan135@gmail.com';
+    const subject = 'Portfolio saytingiz haqida';
+    const body = 'Salom! Sizning portfolio saytingizni ko\'rdim va...';
+    
+    try {
+        // Create mailto URL with proper encoding
+        const mailtoUrl = `mailto:${emailAddress}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        
+        // Try to open email client
+        window.open(mailtoUrl, '_blank');
+        
+        // Show confirmation after a short delay
+        setTimeout(() => {
+            alert(`📧 Email ilovasi ochildi!\n\nManzil: ${emailAddress}\n\n💡 Agar email ilovasi ochilmasa, qo'lda yozing.`);
+        }, 500);
+        
+    } catch (error) {
+        console.error('Email ochishda xatolik:', error);
+        
+        // Fallback: copy email address to clipboard
+        const fallbackMessage = `Email ochilmadi.\n\nManzil: ${emailAddress}\n\nEmail ilovasida qo'lda yozing yoki nusxa oling.`;
+        
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            navigator.clipboard.writeText(emailAddress).then(() => {
+                alert(`📎 Email manzili nusxa olindi!\n\nManzil: ${emailAddress}`);
+            }).catch(() => {
+                alert(fallbackMessage);
+            });
+        } else {
+            alert(fallbackMessage);
+        }
+    }
+}
+
+// Touch device specific enhancements
+if ('ontouchstart' in window || navigator.maxTouchPoints > 0) {
+    // Add touch-specific classes for CSS
+    document.body.classList.add('touch-device');
+    
+    // Prevent double tap zoom on buttons
+    const buttons = document.querySelectorAll('button, .btn, .contact-item, .project-card');
+    buttons.forEach(button => {
+        let lastTouchEnd = 0;
+        button.addEventListener('touchend', function (event) {
+            const now = (new Date()).getTime();
+            if (now - lastTouchEnd <= 300) {
+                event.preventDefault();
+            }
+            lastTouchEnd = now;
+        }, false);
+    });
 }
